@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lineticks"
+version = "0.1.0"
+description = "Tick marks and labels along a Matplotlib line, at chosen points or values of a parameter such as time"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Christian Hill" }]
+keywords = ["matplotlib", "ticks", "labels", "trajectory", "parametric curve"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["matplotlib>=3.8", "numpy>=1.23"]
+
+[project.urls]
+Homepage = "https://github.com/xnx/lineticks"
+Issues = "https://github.com/xnx/lineticks/issues"
+Changelog = "https://github.com/xnx/lineticks/blob/master/CHANGELOG.md"
+"Blog post" = "https://scipython.com/blog/adding-ticks-to-a-matplotlib-line/"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lineticks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# A warning raised in the package's own code, such as of a deprecation, fails.
+filterwarnings = ["error:::lineticks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

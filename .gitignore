@@ -1,5 +1,10 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+# A library: CI tests the newest versions of its dependencies on each Python
+# and the oldest that it supports, not a locked set.
+uv.lock
 *.swp
-*.pyc
-*.pyo
-*.db
 .DS_Store
