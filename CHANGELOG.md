@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (16 December 2026)
 
 The first release on PyPI. The single module `lineticks.py` of 2016 is rewritten as a package, and its `LineTicks` class as a Matplotlib artist that computes its ticks whenever the figure is drawn.
 
